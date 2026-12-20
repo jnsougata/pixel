@@ -7,7 +7,7 @@ from captcha.image import ImageCaptcha
 def generate_captcha(size: int = 4) -> Tuple[io.BytesIO, str]:
     """Generate a captcha image and return it as a BytesIO object along with the text."""
     random_hex = secrets.token_hex(size)
-    image = ImageCaptcha(width=300, height=200)
+    image = ImageCaptcha(width=500, height=300)
     image_data = io.BytesIO()
     image.write(random_hex, image_data)
     image_data.seek(0)
