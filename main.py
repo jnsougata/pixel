@@ -25,7 +25,6 @@ async def homepage(_request):
 
 
 app.add_route(path="/", methods=["GET"], route=homepage)
-app.add_route(path="/discord/oauth2", methods=["GET"], route=oauth2)
 
 @app.on_interaction_error
 async def on_error(interaction: discohook.Interaction):
