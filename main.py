@@ -61,7 +61,11 @@ async def _captcha(i: discohook.Interaction):
     container = discohook.Container(
         discohook.TextDisplay(f"Verify you're human by entering the text in the image below"),
         discohook.Separator(),
-        discohook.File.from_bytes(image.getvalue(), name="captcha.png", description="Captcha Image"),
+        discohook.MediaGallery(
+            discohook.Media(
+                media=discohook.File.from_bytes(image.getvalue(), name="captcha.png", description="Captcha Image"),
+            )
+        )
     )
     await i.response.followup(container)
 
