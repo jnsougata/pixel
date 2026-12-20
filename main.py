@@ -20,8 +20,6 @@ async def lifespan(client: discohook.Client):
 
 app = discohook.Client.from_env()
 
-app.mount("/assets", StaticFiles(directory="assets"), name="assets")
-
 async def homepage(_request):
     return FileResponse("index.html", media_type="text/html")
 
