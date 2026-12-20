@@ -4,7 +4,7 @@ import os
 import discohook
 from dotenv import load_dotenv
 from starlette.responses import FileResponse
-from starlette.staticfiles import StaticFiles
+from challenge import generate_captcha
 
 load_dotenv()
 
@@ -25,7 +25,7 @@ async def homepage(_request):
 
 
 app.add_route(path="/", methods=["GET"], route=homepage)
-
+app.add_route(path="/discord/oauth2", methods=["GET"], route=oauth2)
 
 @app.on_interaction_error
 async def on_error(interaction: discohook.Interaction):
@@ -40,6 +40,25 @@ async def on_error(interaction: discohook.Interaction):
 @app.register
 @discohook.command.slash("ping")
 async def ping(i: discohook.Interaction):
-    """Ping Pong"""
+    """Ping Pong!"""
     await i.response.send("Pong!")
+
+
+@app.register
+@discohook.handler("captcha_response")
+async def handle_captcha_response(i: discohook.Interaction, captcha_input: str):
+    """Handle the user's response to the captcha."""
+    await i.response.send(f"User entered: {captcha_input}")
+
+@app.register
+@discohook.command.slash("captcha", )
+async def _captcha(i: discohook.Interaction):
+    """Generate a captcha image to verify human users."""
+    image, captcha_text = generate_captcha()
+    container = discohook.Container(
+        discohook.TextDisplay(f"Verify you're human by entering the text in the image below"),
+        discohook.Separator(),
+        discohook.File(name="captcha.png", content=image.getvalue(), description="Captcha Image"),
+    )
+    await i.response.send(container, ephemeral=True)
 
