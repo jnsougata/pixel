@@ -53,11 +53,12 @@ async def handle_captcha_response(i: discohook.Interaction, captcha_input: str):
 @discohook.command.slash("captcha", )
 async def _captcha(i: discohook.Interaction):
     """Generate a captcha image to verify human users."""
+    await i.response.defer(ephemeral=True)
     image, captcha_text = generate_captcha()
     container = discohook.Container(
         discohook.TextDisplay(f"Verify you're human by entering the text in the image below"),
         discohook.Separator(),
         discohook.File(name="captcha.png", content=image.getvalue(), description="Captcha Image"),
     )
-    await i.response.send(container, ephemeral=True)
+    await i.response.followup(container)
 
