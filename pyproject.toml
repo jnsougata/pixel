@@ -1,2 +1,10 @@
+[project]
+name = "pixel"
+version = "0.0.1"
+dependencies = [
+    "starlette",
+    "uvicorn",
+    "discohook @ git+https://github.com/jnsougata/discohook.git"
+]
 [tool.vercel]
 entrypoint = "main:app"
