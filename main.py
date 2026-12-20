@@ -50,7 +50,10 @@ async def handle_captcha_response(i: discohook.Interaction, captcha_input: str):
     await i.response.send(f"User entered: {captcha_input}")
 
 @app.register
-@discohook.command.slash("captcha", )
+@discohook.command.slash(
+    "captcha",
+    guild_id=os.getenv("TEST_GUILD_ID"),
+)
 async def _captcha(i: discohook.Interaction):
     """Generate a captcha image to verify human users."""
     await i.response.defer(ephemeral=True)
