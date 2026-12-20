@@ -4,7 +4,8 @@ version = "0.0.1"
 dependencies = [
     "starlette",
     "uvicorn",
-    "discohook @ git+https://github.com/jnsougata/discohook.git"
+    "discohook @ git+https://github.com/jnsougata/discohook.git",
+    "captcha"
 ]
 [tool.vercel]
 entrypoint = "main:app"
