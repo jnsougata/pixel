@@ -29,8 +29,9 @@ app.add_route(path="/", methods=["GET"], route=homepage)
 @app.on_interaction_error
 async def on_error(interaction: discohook.Interaction):
     container = discohook.TextDisplay(
-        """
+        f"""
         > An error occurred while processing your request. The developers have been notified.
+        {interaction.error}
         """
     )
     await app.send(os.getenv("LOG_CHANNEL_ID"), container)  # noqa
