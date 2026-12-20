@@ -1,6 +1,6 @@
 [project]
 name = "pixel"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
     "starlette",
     "uvicorn",
